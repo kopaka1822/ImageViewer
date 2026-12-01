@@ -46,7 +46,14 @@ namespace
 			while (m_stream.get(c))
 			{
 				if (std::isspace(static_cast<unsigned char>(c)))
+				{
+					// Treat CRLF as one line ending. This is important for binary
+					// anymaps because the next byte belongs to the pixel data.
+					if (c == '\r' && m_stream.peek() == '\n')
+						m_stream.get();
+
 					break;
+				}
 
 				if (c == '#')
 				{
@@ -58,16 +65,6 @@ namespace
 			}
 
 			return token;
-		}
-
-		void consumeBinarySeparator()
-		{
-			char c = 0;
-			if (!m_stream.get(c) || !std::isspace(static_cast<unsigned char>(c)))
-				throw std::runtime_error("invalid binary anymap header");
-
-			if (c == '\r' && m_stream.peek() == '\n')
-				m_stream.get();
 		}
 
 		std::istream& stream()
@@ -219,15 +216,14 @@ std::unique_ptr<image::IImage> anymap_load(const char* filename)
 		throw std::runtime_error("anymap dimensions must be greater than zero");
 
 	uint32_t maxValue = 1; // max value for PBM is 1 (it is a binary bitmap)
+
 	if (!pbm)
 	{
 		maxValue = parseUnsigned(reader.readToken(), "maxval");
+
 		if (maxValue == 0)
 			throw std::runtime_error("anymap maxval must be greater than zero");
 	}
-
-	if (binary)
-		reader.consumeBinarySeparator();
 
 	gli::format originalFormat;
 
