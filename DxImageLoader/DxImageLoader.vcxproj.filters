@@ -63,6 +63,9 @@
     <Filter Include="Source Files\webp">
       <UniqueIdentifier>{6fee0ad4-f4da-477d-bc3d-4f7f210e45dd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\anymap">
+      <UniqueIdentifier>{7016a900-92a5-4d5d-99f9-f49f4049ae4f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Layer.h">
@@ -143,6 +146,9 @@
     <ClInclude Include="webp_interface.h">
       <Filter>Source Files\webp</Filter>
     </ClInclude>
+    <ClInclude Include="anymap_interface.h">
+      <Filter>Source Files\anymap</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -195,6 +201,9 @@
     </ClCompile>
     <ClCompile Include="webp_interface.cpp">
       <Filter>Source Files\webp</Filter>
+    </ClCompile>
+    <ClCompile Include="anymap_interface.cpp">
+      <Filter>Source Files\anymap</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

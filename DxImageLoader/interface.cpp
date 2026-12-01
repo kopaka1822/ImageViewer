@@ -18,6 +18,7 @@
 #include "numpy_interface.h"
 #include "threadsafe_unordered_map.h"
 #include "webp_interface.h"
+#include "anymap_interface.h"
 
 static std::atomic<int> s_currentID = 1;
 static threadsafe_unordered_map<int, image::IImage> s_resources;
@@ -99,6 +100,12 @@ int image_open(const char* filename)
 		else if (hasEnding(fname, ".webp"))
 		{
 			res = webp_load(filename);
+		}
+		else if (hasEnding(fname, ".pbm") ||
+			hasEnding(fname, ".pgm") ||
+			hasEnding(fname, ".ppm"))
+		{
+			res = anymap_load(filename);
 		}
 		else
 		{
@@ -340,6 +347,9 @@ const uint32_t* get_export_formats(const char* extension, int& numFormats)
 		s_exportFormats["tga"] = stb_image_get_export_formats("tga");
 		s_exportFormats["npy"] = numpy_get_export_formats();
 		s_exportFormats["webp"] = webp_get_export_formats();
+		s_exportFormats["pbm"] = anymap_get_export_formats("pbm");
+		s_exportFormats["pgm"] = anymap_get_export_formats("pgm");
+		s_exportFormats["ppm"] = anymap_get_export_formats("ppm");
 	}
 	auto it = s_exportFormats.find(extension);
 	if(it == s_exportFormats.end())

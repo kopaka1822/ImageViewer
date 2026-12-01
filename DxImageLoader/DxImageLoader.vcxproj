@@ -169,6 +169,7 @@
     <ClInclude Include="..\dependencies\hdr\rgbe.h" />
     <ClInclude Include="..\dependencies\stb_image.h" />
     <ClInclude Include="..\dependencies\stb_image_write.h" />
+    <ClInclude Include="anymap_interface.h" />
     <ClInclude Include="compress_interface.h" />
     <ClInclude Include="convert.h" />
     <ClInclude Include="exr_interface.h" />
@@ -193,6 +194,7 @@
     <ClInclude Include="webp_interface.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="anymap_interface.cpp" />
     <ClCompile Include="blue_noise_interface.cpp" />
     <ClCompile Include="compress_interface.cpp" />
     <ClCompile Include="dllmain.cpp" />
